@@ -3190,7 +3190,10 @@ input[type="button"].btn--primary:focus {
 .s-header.sticky {
     opacity: 0;
     visibility: hidden;
-    background-color: var(--color-gray-19);
+    background-color: rgba(10, 10, 10, 0.72); /* dark glass, matches the glass cards */
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     position: fixed;
     top: 0;
     left: 0;
@@ -3997,7 +4000,370 @@ input[type="button"].btn--primary:focus {
 .folio-list {
     max-width: 1180px;
     margin-top: var(--vspace-1);
-    justify-content: center;
+    justify-content: flex-start;
+}
+
+/* -------------------------------------------------------------------
+ * ## liquid glass
+ * Apple-style translucent surface on the interactive pieces themselves:
+ * the Projects and Skills tabs, the skill tiles, the project and R&D
+ * cards. Strong blur + saturation, a soft top sheen, a bright top-left
+ * rim and soft depth. Section backgrounds stay plain.
+ * ------------------------------------------------------------------- */
+:root {
+    --card-radius: 20px;
+    --tile-radius: 16px;
+    --lg-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0.48) 100%);
+    --lg-fill-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.48) 55%, rgba(255, 255, 255, 0.62) 100%);
+    --lg-blur: blur(20px) saturate(180%);
+    --lg-border: rgba(255, 255, 255, 0.5);
+    --lg-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+        0 1px 2px rgba(15, 23, 42, 0.05),
+        0 12px 32px rgba(15, 23, 42, 0.1);
+    --lg-shadow-hover:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        0 2px 4px rgba(15, 23, 42, 0.06),
+        0 22px 48px rgba(15, 23, 42, 0.16);
+    /* lighter depth for small controls (tabs) */
+    --lg-shadow-sm:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        0 4px 14px rgba(15, 23, 42, 0.09);
+    --lg-shadow-sm-hover:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 4px rgba(15, 23, 42, 0.07),
+        0 8px 22px rgba(15, 23, 42, 0.13);
+    /* selected tab / clicked tile: teal glass, dark enough for white text (AA) */
+    --lg-fill-active: linear-gradient(145deg, hsla(182, 82%, 25%, 0.96) 0%, hsla(182, 82%, 19%, 0.96) 100%);
+    --lg-shadow-active:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+        0 6px 18px hsla(182, 82%, 22%, 0.32);
+}
+
+.project-card,
+.rnd-card,
+.skill-bubble,
+.filter-btn {
+    position: relative;
+    background: var(--lg-fill);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-shadow);
+}
+
+/* soft sheen across the top half; z-index -1 keeps it above the fill but under the content */
+.project-card::before,
+.rnd-card::before,
+.skill-bubble::before,
+.filter-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 50%);
+    pointer-events: none;
+}
+
+/* the "liquid" rim: bright at the top-left, fading around the edge */
+.project-card::after,
+.rnd-card::after,
+.skill-bubble::after,
+.filter-btn::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.2) 30%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.5) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* -------------------------------------------------------------------
+ * ## project cards
+ * the whole card opens the details (stretched title link); the direct
+ * GitHub / video link and the "Live demo" badge sit above it.
+ * ------------------------------------------------------------------- */
+.folio-item {
+    display: flex;
+    margin-bottom: calc(2 * var(--gutter-lg));
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1rem;
+    border-radius: var(--card-radius);
+    cursor: pointer;
+    -webkit-transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, background .35s ease;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, background .35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    background: var(--lg-fill-hover);
+    box-shadow: var(--lg-shadow-hover);
+}
+
+.project-card:has(.project-card__open:focus-visible) {
+    outline: 2px solid var(--color-1-dark);
+    outline-offset: 3px;
+}
+
+/* the whole image is shown (never cropped); a blurred copy fills the frame behind it */
+.project-card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: calc(var(--card-radius) - 0.6rem);
+    background-color: var(--color-gray-17);
+    isolation: isolate;
+}
+
+.project-card__backdrop {
+    position: absolute;
+    inset: -2.4rem;
+    z-index: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(18px) saturate(1.3) brightness(0.9);
+}
+
+.folio-item .project-card__media img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    -webkit-transition: transform .5s ease;
+    transition: transform .5s ease;
+}
+
+.project-card:hover .project-card__media img {
+    transform: scale(1.03);
+}
+
+/* "Live demo" pill floating over the image */
+.project-card__badge {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-family: var(--font-1);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-white);
+    background-color: rgba(10, 10, 10, 0.6);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    backdrop-filter: blur(10px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.project-card__badge:hover,
+.project-card__badge:focus {
+    color: var(--color-white);
+    background-color: var(--color-2-dark);
+}
+
+.project-card__badge-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+
+.project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.6rem 1.2rem 0.6rem;
+}
+
+.project-card__title {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin: 0 0 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.project-card__open,
+.project-card__open:hover,
+.project-card__open:focus {
+    color: var(--color-text-dark);
+    outline: none;
+}
+
+/* stretched link: covers the whole card */
+.project-card__open::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+/* fixed-height summary keeps every card the same height */
+.project-card__summary {
+    --summary-lines: 4;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    margin: 0 0 1.4rem;
+    min-height: calc(1.6em * var(--summary-lines));
+    display: -webkit-box;
+    -webkit-line-clamp: var(--summary-lines);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media screen and (max-width: 1200px) {
+    .project-card__summary {
+        --summary-lines: 5;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .project-card__summary {
+        --summary-lines: 4;
+    }
+}
+
+/* one row of tags; a tag that does not fit wraps to the hidden second row instead of being clipped */
+.project-card__tags {
+    list-style: none;
+    margin: 0 0 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    height: 2.6rem;
+    overflow: hidden;
+}
+
+.project-card__tags li {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0.6rem 0.9rem;
+    margin: 0;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: var(--color-text);
+}
+
+.project-card__footer {
+    margin-top: auto;
+    min-height: 3.6rem; /* same height whether or not the card has a direct link */
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.project-card__link {
+    position: relative;
+    z-index: 2; /* above the stretched link */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 3.6rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-1);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    border: 1px solid transparent;
+}
+
+.project-card__link:focus-visible {
+    outline: 2px solid var(--color-1-dark);
+    outline-offset: 2px;
+}
+
+.project-card__link--primary,
+.project-card__link--primary:focus {
+    color: var(--color-white);
+    background-color: var(--color-1-dark);
+    border-color: var(--color-1-dark);
+}
+
+.project-card__link--primary:hover {
+    color: var(--color-white);
+    background-color: var(--color-2-dark);
+    border-color: var(--color-2-dark);
+}
+
+.project-card__link--muted,
+.project-card__link--muted:hover {
+    z-index: 0;
+    color: var(--color-text-light);
+    background-color: transparent;
+    border-style: dashed;
+    border-color: var(--color-gray-5);
+}
+
+.project-card__link svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.project-card__more {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-1);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-1-dark);
+}
+
+.project-card__arrow {
+    display: inline-block;
+    -webkit-transition: transform .3s ease;
+    transition: transform .3s ease;
+}
+
+.project-card:hover .project-card__arrow {
+    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card__media img,
+    .project-card__arrow {
+        transition: none;
+    }
+
+    .project-card:hover,
+    .project-card:hover .project-card__media img,
+    .project-card:hover .project-card__arrow {
+        transform: none;
+    }
 }
 
 .folio-list,
@@ -4016,23 +4382,6 @@ input[type="button"].btn--primary:focus {
     display: none;
 }
 
-.folio-item__thumb {
-    display: block;
-    background-color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-/* thumbnails whose source image is not 600x650: crop to the grid's aspect ratio */
-.folio-item__thumb--cover {
-    aspect-ratio: 600 / 650;
-}
-
-.folio-item .folio-item__thumb--cover img {
-    height: 100%;
-    object-fit: cover;
-}
-
 /* -------------------------------------------------------------------
  * ## project filter tabs
  * ------------------------------------------------------------------- */
@@ -4040,17 +4389,52 @@ input[type="button"].btn--primary:focus {
     margin-top: var(--vspace-1);
 }
 
+/* Projects + Skills tabs: liquid-glass capsules (surface from the shared rule above) */
+.filter-btn {
+    border-radius: 999px;
+    color: var(--color-text-dark);
+    box-shadow: var(--lg-shadow-sm);
+    -webkit-transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus {
+    color: var(--color-text-dark);
+    background: var(--lg-fill-hover);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-sm-hover);
+    transform: translateY(-1px);
+}
+
 .filter-btn.is-active,
 .filter-btn.is-active:hover,
 .filter-btn.is-active:focus {
-    background-color: var(--color-1-dark);
-    border-color: var(--color-1-dark);
     color: var(--color-white);
+    background: var(--lg-fill-active);
+    border-color: hsla(182, 82%, 45%, 0.45);
+    box-shadow: var(--lg-shadow-active);
+    transform: none;
+}
+
+/* no sheen on teal: it would lighten the background behind the white label below AA */
+.filter-btn.is-active::before,
+.skill-bubble.clicked::before {
+    background: none;
 }
 
 .filter-btn:focus-visible {
     outline: 2px solid var(--color-1-dark);
-    outline-offset: 2px;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-btn,
+    .filter-btn:hover,
+    .filter-btn:focus {
+        transition: none;
+        transform: none;
+    }
 }
 
 /* -------------------------------------------------------------------
@@ -4062,10 +4446,8 @@ input[type="button"].btn--primary:focus {
 }
 
 .rnd-card {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-gray-2);
-    border-left: 4px solid var(--color-1);
-    border-radius: var(--border-radius);
+    /* surface comes from the shared liquid-glass rule */
+    border-radius: var(--card-radius);
     padding: 3.2rem 3.6rem 2rem;
     margin-bottom: var(--vspace-1);
     text-align: left;
@@ -4224,6 +4606,7 @@ input[type="button"].btn--primary:focus {
     max-height: calc(100vh - 2rem);
     max-height: calc(100dvh - 2rem);
     background-color: white;
+    border-radius: var(--card-radius);
     font-size: calc(var(--text-size) * 0.9);
     line-height: 1.647;
     overflow-y: auto;
@@ -4238,6 +4621,14 @@ input[type="button"].btn--primary:focus {
 
 .modal-popup h5 {
     margin-top: 0;
+}
+
+/* plain-language "what problem does this solve" lead, for non-technical readers */
+.modal-popup__summary {
+    font-size: 1.08em;
+    color: var(--color-text-dark);
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid var(--color-gray-2);
 }
 
 .modal-popup__desc {
@@ -4296,6 +4687,12 @@ input[type="button"].btn--primary:focus {
 
 .modal-popup__actions--close-only {
     justify-content: flex-end;
+}
+
+.modal-popup__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
 }
 
 .modal-popup__details {
@@ -4872,21 +5269,32 @@ input[type="button"].btn--primary:focus {
     transform: translate(0, 0);
 }
 
+/* -------------------------------------------------------------------
+ * ## skills: liquid-glass tiles
+ * 8 equal columns whenever there is room, so every category fits in one
+ * row; narrower screens fit as many ~88px tiles per row as they can.
+ * ------------------------------------------------------------------- */
 .skill-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: auto; /* Remove fixed height for responsiveness */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    grid-auto-rows: 1fr; /* every row as tall as the tallest tile */
+    gap: 1.2rem;
+    margin-top: var(--vspace-0_75);
     perspective: 1000px;
-    flex-wrap: wrap;
-    max-width: 100%; /* Set max-width to prevent overflowing */
+  }
+
+  @container skills (min-width: 760px) {
+    .skill-container {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
   }
 
   .skill-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
-    margin: var(--vspace-0_5) 0 0 10px;
+    margin: var(--vspace-0_5) 0 0;
   }
 
   .skill-tabs .filter-btn {
@@ -4897,7 +5305,8 @@ input[type="button"].btn--primary:focus {
   }
 
   .skill-group {
-    min-height: 180px; /* keep the section height stable when switching tabs */
+    container: skills / inline-size;
+    min-height: 150px; /* keep the section height stable when switching tabs */
   }
 
   .skill-group[hidden] {
@@ -4906,10 +5315,6 @@ input[type="button"].btn--primary:focus {
 
   .skill-group:not([hidden]) {
     animation: skillPanelIn .3s ease both;
-  }
-
-  .skill-group .skill-container {
-    justify-content: flex-start;
   }
 
   @keyframes skillPanelIn {
@@ -4923,55 +5328,56 @@ input[type="button"].btn--primary:focus {
     }
   }
   
+  /* surface (glass fill, blur, rim, shadow) comes from the shared liquid-glass rule */
   .skill-bubble {
-    width: 120px; /* Adjust width for more space */
-    height: 160px; /* Adjust height for description */
-    text-align: center;
-    border-radius: 10px;
-    background-color: var(--color-gray-1);
-    border: 1px solid var(--color-gray-2);
-    color: var(--color-text-dark);
-    margin: 10px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 10px;
-    transform-style: preserve-3d;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.6rem 0.8rem 1.4rem;
+    text-align: center;
+    border-radius: var(--tile-radius);
+    color: var(--color-text-dark);
+    box-shadow: var(--lg-shadow-sm);
     transform-origin: center;
     cursor: pointer;
-    transition: transform 0.5s, background-color 0.3s, border-color 0.3s, color 0.3s;
+    transition: transform 0.5s, box-shadow 0.3s, background 0.3s, color 0.3s;
   }
-  
+
   .skill-bubble img {
-    width: 80px; /* Adjust image size */
-    height: 80px; /* Adjust image size */
+    width: 52px;
+    height: 52px;
+    margin: 0;
     object-fit: contain;
     border-radius: 4px; /* square, so logos that reach the edges are not clipped */
-    align-self: center;
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.12));
   }
-  
+
   .skill-description {
-    font-size: 12px;
-    margin-top: 5px;
-    font-weight: bold; /* Apply bold styling */
-    line-height: 1.2;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
+    min-height: 2.5em; /* room for two lines, so every tile is the same height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow-wrap: anywhere;
-    word-break: break-word;
   }
-  
- 
-  /* Color changes on hover */
+
   .skill-bubble:hover {
-    cursor: pointer;
-    background-color: hsla(182, 82%, 38%, 0.12);
-    border-color: var(--color-1);
+    transform: translateY(-3px);
+    background: var(--lg-fill-hover);
+    box-shadow: var(--lg-shadow-sm-hover);
   }
 
   .skill-bubble.clicked,
   .skill-bubble.clicked:hover {
     transform: rotateY(360deg);
-    background-color: var(--color-1-dark);
-    border-color: var(--color-1-dark);
+    background: var(--lg-fill-active);
+    border-color: hsla(182, 82%, 45%, 0.45);
+    box-shadow: var(--lg-shadow-active);
     color: var(--color-white);
   }
 
@@ -5113,34 +5519,6 @@ input[type="button"].btn--primary:focus {
     }
 
     .skill-tabs {
-      justify-content: center;
-      margin-left: 0;
-    }
-
-    .skill-group .skill-container {
-      justify-content: center;
-    }
-
-    .skill-bubble {
-      box-sizing: border-box;
-      width: 116px; /* Enlarge all mobile skill cards equally */
-      height: 176px; /* Keep all skill cards the same size on mobile */
-      margin: 8px;
-      padding: 12px 10px;
-      justify-content: flex-start;
-      gap: 10px;
-    }
-
-    .skill-bubble img {
-      width: 76px;
-      height: 76px;
-    }
-  
-    .skill-description {
-      font-size: 10px;
-      min-height: 4.8em; /* Reserve room for up to 4 wrapped lines */
-      display: flex;
-      align-items: center;
       justify-content: center;
     }
 

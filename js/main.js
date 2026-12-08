@@ -198,11 +198,12 @@
     * ------------------------------------------------------ */
     const ssLightbox = function() {
 
-        const folioLinks = document.querySelectorAll('.folio-item a');
-        const modals = [];
+        // Only in-page modal links (thumbnail + "Details"); external GitHub/video links open normally.
+        // Several links can point at the same modal, so one lightbox instance is created per modal.
+        const folioLinks = document.querySelectorAll('.folio-item a[href^="#modal-"]');
+        const instances = {};
 
-        folioLinks.forEach(function(link) {
-            let modalbox = link.getAttribute('href');
+        function createInstance(modalbox) {
             let keydownHandler;
             let instance = basicLightbox.create(
                 document.querySelector(modalbox),
@@ -235,7 +236,7 @@
             );
 
             let modalPopup = instance.element().querySelector('.modal-popup');
-            let modalDetails = modalPopup && modalPopup.querySelector('.modal-popup__details');
+            let modalDetails = modalPopup ? modalPopup.querySelectorAll('.modal-popup__details') : [];
 
             if (modalPopup && !modalPopup.querySelector('.modal-popup__actions')) {
                 let modalActions = document.createElement('div');
@@ -243,8 +244,14 @@
 
                 modalActions.className = 'modal-popup__actions';
 
-                if (modalDetails) {
-                    modalActions.appendChild(modalDetails);
+                if (modalDetails.length) {
+                    // one or more external links (e.g. GitHub + Live demo) grouped on the left
+                    let linkGroup = document.createElement('div');
+                    linkGroup.className = 'modal-popup__links';
+                    modalDetails.forEach(function(link) {
+                        linkGroup.appendChild(link);
+                    });
+                    modalActions.appendChild(linkGroup);
                 } else {
                     modalActions.classList.add('modal-popup__actions--close-only');
                 }
@@ -261,13 +268,20 @@
                 modalPopup.insertBefore(modalActions, modalPopup.firstChild);
             }
 
-            modals.push(instance);
-        });
+            return instance;
+        }
 
-        folioLinks.forEach(function(link, index) {
+        folioLinks.forEach(function(link) {
+            const modalbox = link.getAttribute('href');
+
+            if (!instances[modalbox]) {
+                if (!document.querySelector(modalbox)) return;
+                instances[modalbox] = createInstance(modalbox);
+            }
+
             link.addEventListener("click", function(e) {
                 e.preventDefault();
-                modals[index].show();
+                instances[modalbox].show();
             });
         });
 

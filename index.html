@@ -15,7 +15,7 @@
 
     <!-- CSS
     ================================================== -->
-    <link rel="stylesheet" href="css/styles.css?v=2026-11-24e">
+    <link rel="stylesheet" href="css/styles.css?v=2026-12-03j">
     <link rel="stylesheet" href="css/vendor.css">
 
     <!-- script
@@ -503,157 +503,350 @@
             </div>
         </div> <!-- end rnd-list -->
 
-        <div class="row collapse block-large-1-4 block-medium-1-3 block-tab-1-2 block-500-stack folio-list">
+        <div class="row block-large-1-3 block-medium-1-3 block-tab-1-2 block-500-stack folio-list">
 
             <!-- Featured: GitHub projects -->
             <div class="column folio-item" data-category="featured software">
-                <a data-content="PyroLens" href="#modal-17" class="folio-item__thumb folio-item__thumb--cover">
-                    <img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Nikolhs123/PyroLens/main/docs/map-overview.jpg" alt="PyroLens wildfire incident map of Greece">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/pyrolens.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/pyrolens.jpg" alt="PyroLens dispatcher view: list of fires and a dark map of Greece">
+                    </div>
+                    <a href="https://pyrolens.onrender.com" class="project-card__badge" target="_blank" rel="noopener"><span class="project-card__badge-dot" aria-hidden="true"></span> Live demo</a>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-17" class="project-card__open">PyroLens</a></h4>
+                        <p class="project-card__summary">Turns satellite fire detections into tracked wildfire incidents, with spread forecasts and live dispatch of units and airspace.</p>
+                        <ul class="project-card__tags"><li>.NET 9</li><li>PostGIS</li><li>Docker</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://github.com/Nikolhs123/PyroLens" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="featured software xr">
-                <a data-content="VLab Orchestrator" href="#modal-18" class="folio-item__thumb folio-item__thumb--cover">
-                    <img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Nikolhs123/VLab-Orchestrator/main/docs/images/showcase.png" alt="VLab Orchestrator shared-instrument showcase">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/vlab.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/vlab.jpg" alt="VLab Orchestrator shared-instrument showcase">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-18" class="project-card__open">VLab Orchestrator</a></h4>
+                        <p class="project-card__summary">One framework to compare five Unity multiplayer networking libraries fairly, using the same reproducible benchmark.</p>
+                        <ul class="project-card__tags"><li>C#</li><li>Unity</li><li>Networking</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://github.com/Nikolhs123/VLab-Orchestrator" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="featured software">
-                <a data-content="BarakiBar Web PDA" href="#modal-16" class="folio-item__thumb folio-item__thumb--cover">
-                    <img loading="lazy" decoding="async" src="images/portfolio/BarTab.png"
-                         srcset="images/portfolio/BarTab.png 1x,
-                                 images/portfolio/BarTab.png 2x" alt="BarakiBar Web PDA ASP.NET Core POS dashboard preview">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/barakibar.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/barakibar.jpg" alt="BarakiBar Web PDA on a laptop, tablet and phone">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-16" class="project-card__open">BarakiBar Web PDA</a></h4>
+                        <p class="project-card__summary">A point-of-sale web app that lets bar staff take orders and settle bills from any phone, updated live on every device.</p>
+                        <ul class="project-card__tags"><li>ASP.NET Core</li><li>SignalR</li><li>SQLite</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://github.com/Nikolhs123/BarakiBar-Web-PDA" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <!-- Software & Systems -->
             <div class="column folio-item" data-category="software">
-                <a data-content="Marmatrix" href="#modal-15" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/Marmatrix.png"
-                         srcset="images/portfolio/Marmatrix.png 1x,
-                                 images/portfolio/Marmatrix.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/marmatrix.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/marmatrix.jpg" alt="Marmatrix engine title with shader code">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-15" class="project-card__open">Marmatrix</a></h4>
+                        <p class="project-card__summary">A small, readable OpenGL engine for learning and experimenting with real-time 3D rendering.</p>
+                        <ul class="project-card__tags"><li>C++17</li><li>OpenGL</li></ul>
+                        <div class="project-card__footer">
+                            <span class="project-card__link project-card__link--muted" title="The repository is private"><i class="fas fa-lock" aria-hidden="true"></i> Private repo</span>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="software">
-                <a data-content="Compiler" href="#modal-02" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/phase2.png"
-                         srcset="images/portfolio/phase2.png 1x,
-                                 images/portfolio/phase2X.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/alpha.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/alpha.jpg" alt="Alpha language grammar source">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-02" class="project-card__open">Alpha Compiler</a></h4>
+                        <p class="project-card__summary">A complete compiler and virtual machine that turns programs in Alpha, a small language, into running code.</p>
+                        <ul class="project-card__tags"><li>C</li><li>Flex</li><li>Yacc</li></ul>
+                        <div class="project-card__footer">
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="software">
-                <a data-content="Client Server Relays" href="#modal-06" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/relays.png"
-                         srcset="images/portfolio/relays_1.png 1x,
-                                 images/portfolio/relays_1.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/relays.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/relays.jpg" alt="Diagram of a server relaying between clients">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-06" class="project-card__open">Client-Server Relays</a></h4>
+                        <p class="project-card__summary">How clients, servers and relay nodes exchange messages reliably over a network, built with Python sockets.</p>
+                        <ul class="project-card__tags"><li>Python</li><li>Sockets</li><li>Networking</li></ul>
+                        <div class="project-card__footer">
+                            <span class="project-card__link project-card__link--muted" title="The repository is private"><i class="fas fa-lock" aria-hidden="true"></i> Private repo</span>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="software">
-                <a data-content="Social Network" href="#modal-07" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/socialnetwork.png"
-                         srcset="images/portfolio/socialnetwork_1.png 1x,
-                                 images/portfolio/socialnetwork_1.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/social.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/social.jpg" alt="Social network project title art">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-07" class="project-card__open">Social Network</a></h4>
+                        <p class="project-card__summary">A web social network prototype with accounts, posts and location features over a REST API.</p>
+                        <ul class="project-card__tags"><li>JavaScript</li><li>REST API</li><li>Servlets</li></ul>
+                        <div class="project-card__footer">
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="software">
-                <a data-content="Data Analysis" href="#modal-05" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/r.png"
-                         srcset="images/portfolio/r_1.png 1x,
-                                 images/portfolio/r_1.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/data-r.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/data-r.jpg" alt="R logo over analysis code">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-05" class="project-card__open">Biomedical Data in R</a></h4>
+                        <p class="project-card__summary">Cleans and explores biomedical datasets in R to reveal how samples group by disease and by individual.</p>
+                        <ul class="project-card__tags"><li>R</li><li>PCA</li></ul>
+                        <div class="project-card__footer">
+                            <span class="project-card__link project-card__link--muted" title="The repository is private"><i class="fas fa-lock" aria-hidden="true"></i> Private repo</span>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <!-- XR & Games -->
             <div class="column folio-item" data-category="xr">
-                <a data-content="JARVRICKS" href="#modal-11" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/MasterThesisOne.png"
-                         srcset="images/portfolio/MasterThesisOne.png 1x,
-                                 images/portfolio/MasterThesisOne.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/jarvricks.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/jarvricks.jpg" alt="Full-body VR avatar driven by trackers">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-11" class="project-card__open">JARVRICKS</a></h4>
+                        <p class="project-card__summary">Full-body tracking in VR from a headset and a few trackers, with tools to calibrate and tune it live.</p>
+                        <ul class="project-card__tags"><li>Unity</li><li>C#</li><li>VR</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://www.youtube.com/watch?v=wH7n-d580A8" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Video</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Giant Clank Battle" href="#modal-08" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/clank_12.png"
-                         srcset="images/portfolio/clank 2x.png 1x,
-                                 images/portfolio/clank 2x.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/clank.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/clank.jpg" alt="Giant robot view in the VR prototype">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-08" class="project-card__open">Giant Clank Battle VR</a></h4>
+                        <p class="project-card__summary">A VR prototype with large-scale destruction, tuned to run smoothly on standalone headsets.</p>
+                        <ul class="project-card__tags"><li>Unreal Engine 5</li><li>VR</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://www.youtube.com/watch?v=Yn9cZSXmJDQ" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Video</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Sly 2" href="#modal-12" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/Sly.png"
-                         srcset="images/portfolio/Sly.png 1x,
-                                 images/portfolio/Sly.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/sly.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/sly.jpg" alt="Sly Cooper prototype gameplay">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-12" class="project-card__open">Sly Cooper Prototype</a></h4>
+                        <p class="project-card__summary">Recreates the series' signature rope walking, climbing and exploration mechanics in Unreal Engine 5.5.</p>
+                        <ul class="project-card__tags"><li>Unreal Engine 5</li><li>Gameplay</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://www.youtube.com/watch?v=EQ5bkzeJGZ8" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Video</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Ratchet Deadlocked" href="#modal-00" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/ratchet.png"
-                         srcset="images/portfolio/ratchet.png 1x,
-                                 images/portfolio/ratchet.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/ratchet.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/ratchet.jpg" alt="Arena combat in the Ratchet demo">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-00" class="project-card__open">Ratchet: Deadlocked</a></h4>
+                        <p class="project-card__summary">A playable Unreal Engine 5 arena demo with combat, boss AI and dynamic UI, built in 7 days.</p>
+                        <ul class="project-card__tags"><li>Unreal Engine 5</li><li>AI</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://www.youtube.com/watch?v=akBS3J5gvJU" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Video</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="UE4 Survival Horror" href="#modal-04" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/CSDHorrorGame2X.png"
-                         srcset="images/portfolio/CSDHorrorGame2X.png 1x,
-                                 images/portfolio/CSDHorrorGame2X.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/horror.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/horror.jpg" alt="Survival horror building at night">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-04" class="project-card__open">UE4 Survival Horror</a></h4>
+                        <p class="project-card__summary">A survival horror idea taken from pitch and requirements to a playable Unreal Engine 4 prototype.</p>
+                        <ul class="project-card__tags"><li>Unreal Engine 4</li><li>C++</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://drive.google.com/drive/folders/1bYRHZ2MrvfVuXd1L8frS3zD3UHIVd8pP" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-google-drive" aria-hidden="true"></i> Files</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Hellas Logo Quiz" href="#modal-13" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/Logo.png"
-                         srcset="images/portfolio/Logo.png 1x,
-                                 images/portfolio/Logo.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/logoquiz.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/logoquiz.jpg" alt="Hellas Logo Quiz feature graphic">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-13" class="project-card__open">Hellas Logo Quiz</a></h4>
+                        <p class="project-card__summary">A mobile quiz game on Google Play built around well-known Greek brands and products.</p>
+                        <ul class="project-card__tags"><li>Unity</li><li>Android</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://play.google.com/store/apps/details?id=com.nicksgaminglab.hellaslogoquiz" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Google Play</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Armor Of God" href="#modal-14" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/ArmorOfGod.png"
-                         srcset="images/portfolio/ArmorOfGod.png 1x,
-                                 images/portfolio/ArmorOfGod.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/armor.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/armor.jpg" alt="Armor Of God cover: a Templar before a cathedral">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-14" class="project-card__open">Armor Of God</a></h4>
+                        <p class="project-card__summary">A dark fantasy story published as a book on Amazon, now being developed as an Unreal Engine 5 game.</p>
+                        <ul class="project-card__tags"><li>Unreal Engine 5</li><li>Book</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://www.amazon.de/dp/B0H3HPD733" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-amazon" aria-hidden="true"></i> Book</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Super Mario Bros" href="#modal-03" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/supermario.png"
-                         srcset="images/portfolio/supermario.png 1x,
-                                 images/portfolio/supermario2X.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/mario.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/mario.jpg" alt="Tile-based platformer level">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-03" class="project-card__open">Super Mario in C++</a></h4>
+                        <p class="project-card__summary">A classic tile-based platformer rebuilt in C++ with sprite animation and collision detection.</p>
+                        <ul class="project-card__tags"><li>C++</li><li>Allegro</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://drive.google.com/drive/folders/1SmfPZhmanedLr1ZCJ_ScTi32tw0B1T7b" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-google-drive" aria-hidden="true"></i> Files</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Ticket To Ride" href="#modal-01" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/TicketToRide.png"
-                         srcset="images/portfolio/TicketToRide.png 1x,
-                                 images/portfolio/TicketToRide2X.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/ticket.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/ticket.jpg" alt="Ticket To Ride cards on a table">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-01" class="project-card__open">Ticket To Ride in Java</a></h4>
+                        <p class="project-card__summary">A two-player digital version of the Ticket to Ride card game, with full rules, scoring, and save and load.</p>
+                        <ul class="project-card__tags"><li>Java</li><li>Swing</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://drive.google.com/drive/folders/1fKdJ-GOLwhIA0GrjWIxu9-dlQ7sXVlJm?usp=sharing" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-google-drive" aria-hidden="true"></i> Files</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Justice League" href="#modal-09" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/league.png"
-                         srcset="images/portfolio/league 2x.png 1x,
-                                 images/portfolio/league 2x.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/justice.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/justice.jpg" alt="Two fighters in a 2D arena">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-09" class="project-card__open">Justice League Fighter</a></h4>
+                        <p class="project-card__summary">A 2D fighting game in Python with solo, local multiplayer and online play.</p>
+                        <ul class="project-card__tags"><li>Python</li><li>Pygame</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://www.youtube.com/watch?v=hNkis-Ae4xc" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Video</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
             <div class="column folio-item" data-category="xr">
-                <a data-content="Doom Wolfenstein" href="#modal-10" class="folio-item__thumb">
-                    <img loading="lazy" decoding="async" src="images/portfolio/RaycastSingle.png"
-                         srcset="images/portfolio/RaycastSingle 2x.png 1x,
-                                 images/portfolio/RaycastSingle 2x.png 2x" alt="">
-                </a>
+                <article class="project-card">
+                    <div class="project-card__media">
+                        <span class="project-card__backdrop" style="background-image: url('images/portfolio/thumbs/raycast.jpg')" aria-hidden="true"></span>
+                        <img loading="lazy" decoding="async" src="images/portfolio/thumbs/raycast.jpg" alt="Two raycast 3D views side by side">
+                    </div>
+                    <div class="project-card__body">
+                        <h4 class="project-card__title"><a href="#modal-10" class="project-card__open">Raycasting Shooter</a></h4>
+                        <p class="project-card__summary">A retro 3D shooter built from scratch in Python with raycasting, in the spirit of Doom and Wolfenstein.</p>
+                        <ul class="project-card__tags"><li>Python</li><li>Pygame</li></ul>
+                        <div class="project-card__footer">
+                            <a href="https://www.youtube.com/watch?v=hNkis-Ae4xc" class="project-card__link project-card__link--primary" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Video</a>
+                            <span class="project-card__more" aria-hidden="true">Details <span class="project-card__arrow">&rarr;</span></span>
+                        </div>
+                    </div>
+                </article>
             </div> <!-- end folio-item -->
 
         </div> <!-- end folio-list -->
@@ -665,7 +858,7 @@
 
             <div class="modal-popup__desc">
                 <h5>UE5 Ratchet: Deadlocked Dreadzone Station Demo</h5>
-                <p>A fast-paced Unreal Engine 5 fan demo built in 7 days, recreating the feel of Ratchet: Deadlocked with a playable DreadZone station, arena combat, and presentation inspired by the PS2 classic.</p>
+                <p class="modal-popup__summary">Building a playable game slice on a tight deadline means getting gameplay, AI, UI and effects to work together fast. This Unreal Engine 5 fan demo, built in 7 days, recreates the feel of Ratchet: Deadlocked with a playable DreadZone station, arena combat, a boss and presentation inspired by the PS2 classic.</p>
                 <ul>
                     <li>
                         Character basic animations and more complex animations(triple attack, jump attack, double jump, strafing with weapon)
@@ -720,7 +913,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Ticket To Ride Card Game</h5>
-                    <p>A polished 2D adaptation of Ticket To Ride Card Game created for a core Computer Science course, focused on clear turn-based flow, strong interaction design, and faithful gameplay systems for two players.</p>
+                    <p class="modal-popup__summary">Turning a board game into software means modelling its rules, turns and scoring exactly, and making them easy to follow on screen. For a core Computer Science course I built a two-player Java version of the Ticket to Ride card game with clear turn-based flow, faithful rules, and save and load.</p>
                     <ul>
                         <li>
                             Implementation based on pronunciation
@@ -763,7 +956,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Alpha Programming Language</h5>
-                    <p>A full compiler project covering lexical analysis, parsing, virtual machine design, and library support, built with Flex/Yacc-style tooling to turn language theory into a working implementation.</p>
+                    <p class="modal-popup__summary">Turning source code into something a computer can run takes several precise stages, from reading the text to executing instructions. This project implements all of them for Alpha, a small teaching language: lexical analysis, parsing, a virtual machine and its library support, written in C with Flex and Yacc.</p>
                     <ul class="modal-popup__cat">
                         <li>Alpha Programming Language, Flex, Yacc, Compilers, C Language</li>
                     </ul>
@@ -777,7 +970,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Super Mario Bros(1985)</h5>
-                    <p>A 2D recreation of Super Mario Bros. (1985) built for a university elective, capturing the feel of classic platforming through tile-based level design, sprite-driven animation, and gameplay systems inspired by the original.</p>
+                    <p class="modal-popup__summary">Classic platformers only feel right when movement, collisions and animation are precise. For a university elective I rebuilt Super Mario Bros. (1985) in C++ with tile-based levels, sprite-driven animation and collision detection, and presented it to the supervising teacher and fellow students.</p>
                     <ul>
                         <li>
                             Implementation based on pronunciation
@@ -825,7 +1018,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Unreal Engine 4 Survival Horror Game</h5>
-                    <p>A personal survival horror concept developed in Unreal Engine 4, where I handled the pitch, scenario design, and core gameplay implementation from idea to playable prototype.</p>
+                    <p class="modal-popup__summary">Turning a game idea into something playable means defining requirements, building the world and implementing the interactions. For this personal survival horror concept I pitched the scenario to a supervising professor, wrote the requirements, and built a playable first-person prototype in Unreal Engine 4 and C++.</p>
                     <ul>
                         <li>
                             Presentation of personal idea and game scenario to a supervising professor
@@ -867,7 +1060,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Data Analysis on R</h5>
-                    <p>A data analysis project in R focused on preprocessing biomedical datasets, normalizing inputs, and uncovering patterns through PCA visualizations and subject-level comparisons.</p>
+                    <p class="modal-popup__summary">Raw biomedical data is noisy and measured on different scales, so patterns stay hidden until it is cleaned and normalised. This R project preprocesses and normalises disease datasets, then uses PCA plots and per-subject comparisons to show how samples group together.</p>
                     <ul>
                         <li>Preprocessing Datasets</li>
                         <li>Normalization of the Datasets</li>
@@ -878,7 +1071,6 @@
                         <li>R Programming Language</li>
                     </ul>
                 </div>
-                <a href="https://github.com/Nikolhs123/hy390" class="modal-popup__details">Project link</a>
             </div>
         </div> <!-- end modal -->
 
@@ -888,14 +1080,13 @@
 
                 <div class="modal-popup__desc">
                     <h5>Client Server in Python</h5>
-                    <p>A Python networking project centered on client-server communication and relay behavior, designed to explore socket programming, message flow, and reliable coordination between connected peers.</p>
+                    <p class="modal-popup__summary">Applications that talk over a network have to agree on how messages are sent, forwarded and confirmed between machines. This Python project builds client-server communication through relay nodes to explore socket programming, message flow and reliable coordination between connected peers.</p>
                     <ul class="modal-popup__cat">
                         <li>Python</li>
                         <li>Networking</li>
                         <li>Client-Server</li>
                     </ul>
                 </div>
-                <a href="https://github.com/Nikolhs123/hy335b" class="modal-popup__details">Project link</a>
             </div>
         </div> <!-- end modal -->
 
@@ -905,7 +1096,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Social Network</h5>
-                    <p>A web-based social network prototype focused on authentication, geolocation features, REST-driven interactions, and dynamic client-side updates.</p>
+                    <p class="modal-popup__summary">A social platform needs secure accounts, a way to share posts, and pages that update without reloading. This team-built web prototype covers sign-up and sign-in, posts through a REST API, location features, and dynamic client-side updates.</p>
                     <ul>
                         <li>HTML, CSS3</li>
                         <li>
@@ -928,7 +1119,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Ratchet & Clank: Giant Clank Battle in UE5 VR Prototype</h5>
-                    <p>A UE5 VR prototype inspired by Giant Clank, built around large-scale destruction, missile attacks, and performance-conscious design for standalone and PC VR headsets.</p>
+                    <p class="modal-popup__summary">Large-scale destruction and many moving objects are hard to run smoothly on standalone VR headsets, which have far less power than a PC. This Unreal Engine 5 prototype, inspired by Giant Clank, combines destruction and missile attacks with performance-minded choices such as unlit materials, and runs on standalone and PC VR headsets.</p>
                     <ul>
                         <li>VR Oculus Quest 2</li>
                         <li>VR XR Elite</li>
@@ -949,7 +1140,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>PyGame Justice League Fighting 2D</h5>
-                    <p>A fast-paced 2D fighting game prototype built with Pygame, combining sprite animation, collision handling, and support for solo, local multiplayer, and online play.</p>
+                    <p class="modal-popup__summary">Fighting games need responsive controls, clear hit detection and, for online play, two players kept in sync. This Pygame prototype combines sprite animation and collision handling with solo, local multiplayer and online modes.</p>
                     <ul>
                         <li>PyGame</li>
                         <li>Sprites</li>
@@ -971,7 +1162,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>PyGame Doom - Wolfenstein</h5>
-                    <p>A retro-inspired raycasting shooter built with Pygame, blending classic Doom and Wolfenstein energy with sprite-based enemies, collision systems, and multiplayer support.</p>
+                    <p class="modal-popup__summary">Early 3D shooters created the feeling of 3D on very limited hardware with a technique called raycasting. This Pygame project rebuilds that approach from scratch, in the spirit of Doom and Wolfenstein, with sprite-based enemies, collision and multiplayer support.</p>
                     <ul>
                         <li>PyGame</li>
                         <li>Sprites</li>
@@ -993,7 +1184,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>JARVRICKS</h5>
-                    <p>JARVRICKS (Just Another Robust Virtual Reality Inverse Kinematics Solution) is a full-body VR IK system built in Unity for Vive XR Elite and Vive Ultimate Trackers, combining multithreaded C# jobs, runtime IK editing, and practical calibration workflows.</p>
+                    <p class="modal-popup__summary">A VR headset only knows where your head and hands are, so the rest of the body has to be estimated, and doing that convincingly is hard. JARVRICKS (Just Another Robust Virtual Reality Inverse Kinematics Solution) reconstructs a full body in Unity from a Vive XR Elite and Vive Ultimate Trackers, using multithreaded C# jobs, a runtime IK editor and practical calibration workflows.</p>
                     <ul>
                         <li>Inverse Kinematics</li>
                         <li>Multithreading</li>
@@ -1017,7 +1208,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Sly Cooper Unreal Engine 5.5 Prototype</h5>
-                    <p>A Sly Cooper-inspired Unreal Engine 5.5 prototype created to celebrate the series' 20th anniversary, recreating signature traversal, interaction, and presentation features from the original games.</p>
+                    <p class="modal-popup__summary">Platformer movement only feels right when animation, physics and controls are tuned together. This Unreal Engine 5.5 prototype, made for the Sly Cooper series' 20th anniversary, recreates its signature traversal, interaction and presentation features in a Paris-inspired level.</p>
                     <ul>
                         <li>Character animation and traversal systems</li>
                         <li>Rope walking and rope climbing</li>
@@ -1041,7 +1232,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Hellas Logo Quiz</h5>
-                    <p>A mobile quiz game built around well-known Greek brands and products, designed to be fun, nostalgic, and educational as players unlock stages by recognizing familiar logos.</p>
+                    <p class="modal-popup__summary">Quiz games keep players coming back when the questions feel familiar and personal. Hellas Logo Quiz is a mobile game published on Google Play, built in Unity, where players unlock stages by recognising logos of well-known Greek brands and products.</p>
                     <ul>
                         <li>Logo Quiz</li>
                         <li>Logo</li>
@@ -1062,7 +1253,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Armor Of God</h5>
-                    <p>Armor Of God is a dark fantasy action concept set in a world of ruined cathedrals, cursed forests, and fading faith, where a fallen Templar hunts the scattered relics of a sacred armor that could decide the fate of the world. Book is published on Amazon, and a new exciting story begins in Unreal Engine 5.</p>
+                    <p class="modal-popup__summary">Armor Of God is a dark fantasy world of ruined cathedrals, cursed forests and fading faith, where a fallen Templar hunts the scattered relics of a sacred armor that could decide the fate of the world. The story is published as a book on Amazon and is now being developed as a single-player game in Unreal Engine 5.</p>
                     <ul>
                         <li>Armor Of God</li>
                         <li>Single Player</li>
@@ -1082,7 +1273,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>Marmatrix</h5>
-                    <p>Marmatrix is a lightweight modern OpenGL engine built for clarity, fast iteration, and hands-on experimentation, pairing a clean C++17 architecture with practical rendering, tooling, and world-building foundations.</p>
+                    <p class="modal-popup__summary">Large game engines hide how real-time 3D rendering actually works, which makes them hard to learn from or experiment with. Marmatrix is a lightweight modern OpenGL engine with a clean C++17 architecture, built for clarity, fast iteration and hands-on experimentation.</p>
                     <ul>
                         <li>a minimal, readable rendering loop (model-view-projection done right)</li>
                         <li>practical building blocks for cameras, chunked worlds, meshes, and textures</li>
@@ -1096,7 +1287,6 @@
                         <li>C++</li>
                     </ul>
                 </div>
-                <a href="https://github.com/Nikolhs123/Marmatrix" class="modal-popup__details">Project link</a>
             </div>
         </div> <!-- end modal -->
 
@@ -1106,7 +1296,7 @@
 
                 <div class="modal-popup__desc">
                     <h5>BarakiBar Web PDA</h5>
-                    <p>BarakiBar Web PDA is a lightweight ASP.NET Core POS and order management system built for bars and small restaurant teams, combining real-time table handling, stock-aware ordering, and responsive multi-device workflows in one practical web app.</p>
+                    <p class="modal-popup__summary">Small bars and restaurants often track tables, orders and bills on paper or on dedicated point-of-sale terminals. BarakiBar Web PDA is a lightweight web app that staff use from any phone or tablet: tables, orders and bills update live on every device, stock is checked as items are ordered, and bills can be split, discounted or paid in part.</p>
                     <ul>
                         <li>ASP.NET Core Web API backend with SQLite and Entity Framework Core persistence</li>
                         <li>SignalR-powered live updates for tables, orders, and bills across clients on the same network</li>
@@ -1123,22 +1313,23 @@
                         <li>JavaScript</li>
                     </ul>
                 </div>
+                <a href="https://github.com/Nikolhs123/BarakiBar-Web-PDA" class="modal-popup__details" target="_blank" rel="noopener">GitHub</a>
             </div>
         </div> <!-- end modal -->
 
         <div id="modal-17" hidden>
             <div class="modal-popup">
-                <img data-src="https://raw.githubusercontent.com/Nikolhs123/PyroLens/main/docs/map-incident.jpg" alt="PyroLens incident view with danger rating, wind and +1 h / +3 h spread areas" />
+                <img data-src="images/portfolio/pyrolens-public.jpg" alt="PyroLens public page: fires being handled, a Report a fire button and a map of Greece" />
 
                 <div class="modal-popup__desc">
                     <h5>PyroLens</h5>
-                    <p>PyroLens is a wildfire coordination platform that turns NASA FIRMS satellite fire detections into incidents with PostGIS, forecasts where each fire could spread in the next 1 and 3 hours, and shows it all on a live dispatcher map.</p>
+                    <p class="modal-popup__summary">Public fire maps show satellite hotspots as separate dots, so it is hard to tell how many real fires there are, where they are heading, or who is dealing with them. PyroLens groups NASA satellite detections into incidents, forecasts where each fire could spread in the next one and three hours, and gives dispatchers one live map to coordinate units, airspace and reports from the public. It is a portfolio project on real fire data with a simulated fleet, not an emergency tool.</p>
                     <ul>
-                        <li>.NET 9 worker service ingesting MODIS and VIIRS detections every 10 minutes with idempotent batch writes (<code>INSERT &hellip; ON CONFLICT DO NOTHING</code>)</li>
-                        <li>incident clustering in PostGIS: nearest-incident attach, then <code>ST_ClusterDBSCAN</code> in the Greek Grid projection, under a PostgreSQL advisory lock</li>
-                        <li>weather from Open-Meteo, McArthur Mk5 fire danger index, and +1 h / +3 h spread ellipses stored as PostGIS polygons and served as GeoJSON</li>
-                        <li>ASP.NET Core REST API with health checks, serving a React + TypeScript Leaflet map</li>
-                        <li>xUnit unit tests, Testcontainers integration tests against real PostGIS, Vitest for the map, and GitHub Actions CI building the Docker images</li>
+                        <li>.NET 9 worker that ingests NASA FIRMS detections every 10 minutes with idempotent batch writes and groups them into incidents in PostGIS (<code>ST_ClusterDBSCAN</code>)</li>
+                        <li>weather from Open-Meteo, the McArthur fire danger index, and +1 h / +3 h spread areas stored as PostGIS polygons</li>
+                        <li>dispatch rules enforced by PostgreSQL itself: an incident state machine that answers 409 Conflict on races, an append-only timeline, and an exclusion constraint that makes overlapping airspace reservations impossible (20 concurrent requests for one aircraft: exactly 1 succeeds)</li>
+                        <li>escalation rules that flag fires needing attention, and a public page with cached responses and spam-limited fire reports</li>
+                        <li>React + TypeScript map (MapLibre GL) with dispatcher and public views; xUnit and Testcontainers tests, GitHub Actions CI, Docker, and a live deployment</li>
                     </ul>
                     <ul class="modal-popup__cat">
                         <li>C#</li>
@@ -1152,16 +1343,17 @@
                     </ul>
                 </div>
                 <a href="https://github.com/Nikolhs123/PyroLens" class="modal-popup__details" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://pyrolens.onrender.com" class="modal-popup__details" target="_blank" rel="noopener">Live demo</a>
             </div>
         </div> <!-- end modal -->
 
         <div id="modal-18" hidden>
             <div class="modal-popup">
-                <img data-src="https://raw.githubusercontent.com/Nikolhs123/VLab-Orchestrator/main/docs/images/showcase.png" alt="VLab Orchestrator dependency-free showcase" />
+                <img data-src="images/portfolio/vlab-showcase.png" alt="VLab Orchestrator dependency-free showcase" />
 
                 <div class="modal-popup__desc">
                     <h5>VLab Orchestrator</h5>
-                    <p>VLab Orchestrator is a Unity research-software framework that applies one session, shared-access, authority-transfer, synchronisation, telemetry and evaluation model across five multiplayer networking backends, so they can be benchmarked against the same reproducible protocol. The accompanying paper is submitted to IEEE Access.</p>
+                    <p class="modal-popup__summary">Teams building shared, multi-user applications must choose a networking library, but each one handles sessions, ownership and synchronisation differently, so fair comparisons are hard. VLab Orchestrator puts one common model on top of five Unity multiplayer backends and runs the same reproducible benchmark on each. The source and data are open and archived, and the paper is submitted to IEEE Access.</p>
                     <ul>
                         <li>SDK-independent core package (FCFS request queue, state models, configuration, benchmark settings) distributed through Unity Package Manager</li>
                         <li>project-authored adapters for Photon PUN 2, Photon Fusion, Netcode for GameObjects, FishNet and Mirror</li>
@@ -1268,7 +1460,7 @@
     <!-- Java Script
     ================================================== -->
     <script src="js/plugins.js"></script>
-    <script src="js/main.js?v=2026-11-24d"></script>
+    <script src="js/main.js?v=2026-12-03e"></script>
 
 </body>
 
